@@ -36,3 +36,11 @@ add_test(NAME command_test  COMMAND command_test)
 add_test(NAME gemm_test     COMMAND gemm_test)
 add_test(NAME backend_test  COMMAND backend_test)
 add_test(NAME fpga_backend_test  COMMAND fpga_backend_test)
+
+if(EDGE_NPU_BUILD_FPGA_MMIO)
+    add_executable(fpga_mmio_smoke fpga_mmio_smoke.cpp)
+    target_link_libraries(fpga_mmio_smoke PRIVATE tinynpu_mmio)
+
+    add_test(NAME fpga_mmio_smoke COMMAND fpga_mmio_smoke)
+    set_tests_properties(fpga_mmio_smoke PROPERTIES LABELS hardware)
+endif()

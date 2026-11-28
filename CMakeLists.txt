@@ -8,6 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 option(EDGE_NPU_BUILD_TESTS "Build tests" ON)
 option(EDGE_NPU_BUILD_EXAMPLES "Build examples" ON)
+option(EDGE_NPU_BUILD_FPGA_MMIO "Build Zynq MMIO support and smoke test" OFF)
 
 add_subdirectory(runtime)
 add_subdirectory(simulator)
